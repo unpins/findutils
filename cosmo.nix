@@ -1,6 +1,7 @@
-# findutils via cosmoStaticCross for Windows-x86_64 (mingw blocked: pulls
-# coreutils-x86_64-w64-mingw32 as a nativeBuildInputs dep and coreutils
-# on mingw dies in gnulib `lib/savewd.c` on `waitpid`).
+# findutils via cosmoStaticCross for Windows-x86_64. mingw's readdir drops
+# non-ANSI filenames (docs/platforms/mingw.md) and xargs needs fork/waitpid.
+# A mingw build was also blocked: findutils takes coreutils as a buildInputs
+# dep, and coreutils on mingw dies in gnulib `lib/savewd.c` on `waitpid`.
 #
 # Hand-rolled multicall recipe (cosmo-only — linux/darwin self-fold through
 # the unpin-llvm engine instead; see flake.nix): rename main →

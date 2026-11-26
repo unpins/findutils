@@ -12,7 +12,8 @@
   # and the standalone self-folds `find` + `xargs` into one `findutils` binary
   # (the applet names ship as embedded aliases).
   # Windows: routed through Cosmopolitan (`windowsBuild = import ./cosmo.nix
-  # …`) because mingw findutils pulls coreutils as a nativeBuildInputs dep,
+  # …`) because mingw's readdir drops non-ANSI filenames and xargs needs
+  # fork/waitpid; mingw findutils also takes coreutils as a buildInputs dep,
   # and coreutils on mingw fails in gnulib (lib/savewd.c waitpid) — see
   # docs/platforms/mingw.md. The cosmo path carries its own objcopy multicall
   # recipe inline in `./cosmo.nix` (cosmocc is ELF, no engine).
