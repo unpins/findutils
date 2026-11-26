@@ -1,0 +1,15 @@
+cosmo's <stdint.h> defines __STDC_LIMIT_MACROS empty (the C99 guard, not a
+value), so xargs' `(void) __STDC_LIMIT_MACROS;` becomes `(void) ;`, a parse
+error. `(void) 0;` has the same effect.
+
+--- a/xargs/xargs.c
++++ b/xargs/xargs.c
+@@ -413,7 +413,7 @@
+   /* We #define __STDC_LIMIT_MACROS above for its side effect on
+    * <limits.h>, but we use it here to avoid getting what would
+    * otherwise be a spurious compiler warning. */
+-  (void) __STDC_LIMIT_MACROS;
++  (void) 0;
+ 
+   if (argv[0])
+     set_program_name (argv[0]);

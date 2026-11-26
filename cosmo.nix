@@ -47,15 +47,8 @@ let
   patched = (cosmoPkgs.findutils.override { coreutils = pkgs.coreutils; }).overrideAttrs (oa: {
     pname = "findutils-multi";
 
-    # cosmo's <stdint.h> defines __STDC_LIMIT_MACROS as empty
-    # (the C99-style guard, not a value). xargs.c uses
-    # `(void) __STDC_LIMIT_MACROS;` to silence an unused-define
-    # warning — with the empty macro that becomes `(void) ;`, a
-    # parse error. Replace with `(void) 0;`, same semantics.
-    postPatch = ''
-          substituteInPlace xargs/xargs.c \
-            --replace-fail '(void) __STDC_LIMIT_MACROS;' '(void) 0;'
-        '';
+    patches = (oa.patches or [ ]) ++ [ ./patches/cosmo-xargs-stdc-limit-macros.patch ];
+    postPatch = "";
 
     configureFlags =
       (builtins.filter (f: !(pkgs.lib.hasPrefix "SORT=" f)) (oa.configureFlags or [ ]))
