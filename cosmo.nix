@@ -40,14 +40,18 @@ let
 
   # nixpkgs bakes coreutils into findutils: postPatch rewrites xargs's default
   # command to `${coreutils}/bin/echo`, and `SORT=${coreutils}/bin/sort` is a
-  # configureFlag. Both are dropped below, as in the native build (flake.nix):
-  # xargs with no command runs bare `echo`, looked up on PATH. The override
-  # keeps coreutils-cross out of the drv graph — coreutils is now only a
-  # build-time input.
+  # configureFlag. Both are dropped below, as in the native build (flake.nix).
+  # Windows has no echo program, so xargs with no command prints the
+  # arguments itself (xargs-builtin-echo.patch). The override keeps
+  # coreutils-cross out of the drv graph — coreutils is now only a build-time
+  # input.
   patched = (cosmoPkgs.findutils.override { coreutils = pkgs.coreutils; }).overrideAttrs (oa: {
     pname = "findutils-multi";
 
-    patches = (oa.patches or [ ]) ++ [ ./patches/cosmo-xargs-stdc-limit-macros.patch ];
+    patches = (oa.patches or [ ]) ++ [
+      ./patches/cosmo-xargs-stdc-limit-macros.patch
+      ./patches/xargs-builtin-echo.patch
+    ];
     postPatch = "";
 
     configureFlags =

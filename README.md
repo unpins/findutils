@@ -53,8 +53,8 @@ The [Releases](https://github.com/unpins/findutils/releases) page has standalone
 
 ## Build notes
 
-- **Windows:** filenames outside the active code page (CJK, emoji, accented Latin letters) come through intact.
+- **Windows:** filenames outside the active code page (CJK, emoji, accented Latin letters) come through intact. `xargs` with no command prints its arguments itself, since Windows has no `echo` program.
 - **`locate` / `updatedb` dropped:** they need a prebuilt filename database and helper scripts, outside the single-binary model. `find` and `xargs` are shipped.
-- **No embedded `/nix/store` paths:** nixpkgs bakes `${coreutils}/bin/echo` (xargs' default command) and `${coreutils}/bin/sort` (locate) into the binary; both are dropped so the bare names are looked up on `PATH` at runtime.
+- **No embedded `/nix/store` paths:** nixpkgs bakes `${coreutils}/bin/echo` (xargs' default command) and `${coreutils}/bin/sort` (locate) into the binary; both are dropped so the bare names are looked up on `PATH` at runtime (on Windows, xargs' `echo` is built in).
 - **Tests:** findutils' own test suites (find, xargs and `tests/`) run on native Linux builds (0 failures under static-musl) and are skipped on cross targets the build host can't execute. gnulib's library tests are left out: its getopt and multi-threaded tests fail under static musl in the build sandbox.
 
