@@ -45,7 +45,7 @@ nix build
 ./result/bin/findutils --unpin-program=find --version
 ```
 
-Linux x86_64 ~432 KB stripped; Windows x86_64 (via Cosmopolitan) ~1.1 MB.
+Linux x86_64 ~432 KB stripped; Windows x86_64 ~1.1 MB.
 
 ## Manual download
 
@@ -53,7 +53,7 @@ The [Releases](https://github.com/unpins/findutils/releases) page has standalone
 
 ## Build notes
 
-- **Windows** uses [Cosmopolitan](https://github.com/jart/cosmopolitan), not mingw: a mingw build silently skips filenames outside the active code page (CJK, emoji, often accented Latin letters), so `find` would not see them; with Cosmopolitan they come through intact.
+- **Windows:** filenames outside the active code page (CJK, emoji, accented Latin letters) come through intact.
 - **`locate` / `updatedb` dropped:** they need a prebuilt filename database and helper scripts, outside the single-binary model. `find` and `xargs` are shipped.
 - **No embedded `/nix/store` paths:** nixpkgs bakes `${coreutils}/bin/echo` (xargs' default command) and `${coreutils}/bin/sort` (locate) into the binary; both are dropped so the bare names are looked up on `PATH` at runtime.
 - **Tests:** findutils' own test suites (find, xargs and `tests/`) run on native Linux builds (0 failures under static-musl) and are skipped on cross targets the build host can't execute. gnulib's library tests are left out: its getopt and multi-threaded tests fail under static musl in the build sandbox.
